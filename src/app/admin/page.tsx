@@ -13,6 +13,10 @@ const initialAppointments = [
 ];
 
 export default function AdminDashboard() {
+  const [isLogged, setIsLogged] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  
   const [appointments, setAppointments] = useState(initialAppointments);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -20,6 +24,15 @@ export default function AdminDashboard() {
   
   // New Patient Form State
   const [newPatient, setNewPatient] = useState({ name: "", service: "General Checkup", phone: "", time: "10:00 AM" });
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email === "krishnamaurya2204@gmail.com" && password === "sharma123") {
+      setIsLogged(true);
+    } else {
+      alert("Unauthorized Access Attempted. Credentials do not match medical clearance.");
+    }
+  };
 
   const filteredAppointments = useMemo(() => {
     return appointments.filter(apt => 
@@ -37,6 +50,60 @@ export default function AdminDashboard() {
     setIsAddModalOpen(false);
     setNewPatient({ name: "", service: "General Checkup", phone: "", time: "10:00 AM" });
   };
+
+  if (!isLogged) {
+    return (
+      <main className="min-h-screen bg-primary flex items-center justify-center p-6 relative overflow-hidden">
+        {/* Decorative Elements */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary/10 blur-[150px] rounded-full translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2" />
+        
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-white rounded-[2.5rem] w-full max-w-md shadow-2xl p-12 relative z-10 text-center"
+        >
+          <div className="mb-10">
+            <span className="text-secondary text-5xl mb-6 inline-block">✦</span>
+            <h1 className="text-3xl font-bold font-serif text-primary italic lowercase tracking-tight">Clinical Login</h1>
+            <p className="text-dental-muted text-xs font-bold uppercase tracking-widest mt-2">Sharma Dental Clinic Admin</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-6 text-left">
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-dental-muted ml-1">Clinical ID (Email)</label>
+              <input 
+                type="email" 
+                required 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="krishnamaurya2204@gmail.com"
+                className="w-full border border-gray-100 rounded-dental px-6 py-4 focus:border-secondary outline-none transition-all placeholder:text-gray-300"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-dental-muted ml-1">Secret Access Key</label>
+              <input 
+                type="password" 
+                required 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full border border-gray-100 rounded-dental px-6 py-4 focus:border-secondary outline-none transition-all placeholder:text-gray-300"
+              />
+            </div>
+            <button type="submit" className="w-full btn-success py-5 rounded-dental shadow-xl shadow-success/20 font-bold uppercase tracking-widest text-xs mt-4">
+              Authorize Access
+            </button>
+          </form>
+
+          <p className="mt-10 text-[10px] text-dental-muted uppercase tracking-widest font-light">
+            * Restricted access for authorized clinical personnel only.
+          </p>
+        </motion.div>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-dental-background">
@@ -58,9 +125,14 @@ export default function AdminDashboard() {
                  <Bell size={20} className="text-primary" />
                  <span className="absolute top-3 right-3 w-2 h-2 bg-secondary rounded-full" />
               </button>
-              <div className="bg-primary text-white px-6 py-4 rounded-dental flex items-center gap-3 font-bold shadow-xl">
-                 <User size={20} />
-                 Admin Portal
+              <div className="bg-primary text-white px-6 py-4 rounded-dental flex flex-col items-end gap-1 shadow-xl">
+                 <div className="flex items-center gap-3 font-bold">
+                    <User size={18} />
+                    Portal Active
+                 </div>
+                 <p className="text-[10px] opacity-60 font-bold uppercase tracking-widest leading-none">
+                    {email}
+                 </p>
               </div>
             </div>
         </div>

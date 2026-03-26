@@ -31,10 +31,10 @@ export default function Footer() {
             <h4 className="text-xl font-bold mb-8 text-secondary">Clinic Links</h4>
             <div className="flex flex-col gap-4">
               <FooterLink href="/services">Our Services</FooterLink>
-              <FooterLink href="/sharma">Dr. R. Sharma</FooterLink>
+              <FooterLink href="/testimonials">Patient Stories</FooterLink>
+              <FooterLink href="/faq">Clinical FAQ</FooterLink>
               <FooterLink href="/about">About Clinic</FooterLink>
-              <FooterLink href="/patient-portal">Patient Portal</FooterLink>
-              <FooterLink href="/contact">Location & Maps</FooterLink>
+              <FooterLink href="/blog">Knowledge Hub</FooterLink>
             </div>
           </div>
 

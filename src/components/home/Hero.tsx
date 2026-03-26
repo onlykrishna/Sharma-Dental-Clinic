@@ -44,9 +44,9 @@ export default function Hero() {
       </div>
 
       {/* Trust Badges - Optimized Positioning */}
-      <div className="absolute -bottom-12 left-0 right-0 z-30 hidden md:block">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-3 gap-6">
+      <div className="absolute -bottom-16 left-0 right-0 z-30">
+        <div className="container mx-auto px-6 overflow-x-auto no-scrollbar">
+          <div className="flex md:grid md:grid-cols-3 gap-6 min-w-max md:min-w-0 pb-8 md:pb-0">
             <TrustBadge icon="⭐" label="4.8 Google Rating" sub="1,200+ Reviews" />
             <TrustBadge icon="🏥" label="15+ Years Experience" sub="Expert Care" />
             <TrustBadge icon="🏆" label="#1 Local Ranking" sub="Gurgaon Service Area" />
@@ -61,12 +61,13 @@ function TrustBadge({ icon, label, sub }: { icon: string; label: string; sub: st
   return (
     <motion.div
       whileHover={{ scale: 1.05 }}
-      className="bg-white p-6 rounded-dental shadow-xl flex items-center gap-4 border border-gray-100"
+      whileTap={{ scale: 0.95 }}
+      className="bg-white p-6 rounded-dental shadow-xl flex items-center gap-4 border border-gray-100 w-72 md:w-auto shrink-0"
     >
-      <span className="text-4xl">{icon}</span>
+      <span className="text-3xl md:text-4xl">{icon}</span>
       <div>
-        <h3 className="font-bold text-primary">{label}</h3>
-        <p className="text-sm text-dental-muted">{sub}</p>
+        <h3 className="font-bold text-primary text-sm md:text-base">{label}</h3>
+        <p className="text-[10px] md:text-sm text-dental-muted uppercase tracking-widest font-bold opacity-60">{sub}</p>
       </div>
     </motion.div>
   );

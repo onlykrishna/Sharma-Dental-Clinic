@@ -46,6 +46,13 @@
   .service-card {
     @apply bg-dental-surface p-8 rounded-dental border border-gray-100 hover:border-secondary transition-all transform hover:-translate-y-1 shadow-sm;
   }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 html {

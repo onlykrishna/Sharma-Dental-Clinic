@@ -19,7 +19,7 @@ export default function WhatsAppWidget() {
   const waLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="fixed bottom-10 right-10 z-[100] flex flex-col items-end gap-4">
+    <div className="fixed bottom-10 right-10 z-40 flex flex-col items-end gap-4">
       {/* Notification Bubble */}
       {showNotification && !isOpen && (
         <motion.div

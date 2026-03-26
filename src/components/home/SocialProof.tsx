@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Star, MessageSquareQuote, CheckSquare, Plus, Minus } from "lucide-react";
+import { Star, MessageSquareQuote, Plus, Minus } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 const testimonials = [
   {
@@ -46,7 +47,7 @@ export default function TrustAndSocial() {
   return (
     <section className="py-32 bg-dental-background">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Testimonials */}
           <div>
             <h2 className="text-4xl font-bold text-primary mb-12 flex items-center gap-4">
@@ -81,6 +82,11 @@ export default function TrustAndSocial() {
                 </motion.div>
               ))}
             </div>
+            <div className="mt-8">
+               <Link href="/testimonials" className="text-secondary font-bold hover:underline transition-all underline-offset-4">
+                  View all Patient Stories →
+               </Link>
+            </div>
           </div>
 
           {/* FAQ */}
@@ -109,6 +115,11 @@ export default function TrustAndSocial() {
                   )}
                 </div>
               ))}
+            </div>
+            <div className="mt-8 mb-12">
+               <Link href="/faq" className="text-secondary font-bold hover:underline transition-all underline-offset-4">
+                  View full Clinical FAQ →
+               </Link>
             </div>
 
              {/* Emergency Support Card */}
